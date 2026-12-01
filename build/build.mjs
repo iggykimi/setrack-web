@@ -167,7 +167,7 @@ function footer(t, base) {
 </footer>`
 }
 
-const twoLines = ([a, b]) => `${esc(a)}<span class="tenue">${esc(b)}</span>`
+const twoLines = ([a, b]) => `${esc(a)} <span class="tenue">${esc(b)}</span>`
 
 function home(code) {
   const t = LANGS[code]
