@@ -19,8 +19,8 @@ mano, no como una plantilla de producto.
 Llano y modesto: describe lo que hace la app como lo contaría quien la hizo para sí y la comparte («Un diario de gimnasio sencillo», «Tus datos se quedan en tu móvil»). Nada de eslóganes imperativos ni tríos «Sin X. Sin Y. Sin Z.»; los hechos de privacidad se dicen con naturalidad. Los textos de las capturas de Play siguen el mismo tono (`docs/play/store/copy.mjs` del repo de la app). Las imágenes OG salen de `docs/play/store/compose.mjs` de ese repo.
 
 ## Composición
-1. **Portada**: titular, entradilla, Google Play, enlace al vídeo (#demo) y cuatro ventajas. La captura de la sesión aparece entre los discos de la barra, al lado del texto en escritorio y debajo en móvil. La marca se lee también en móvil.
-2. **Cómo funciona**: titular + 3 pasos (Elige, Apunta, Mira) en el orden de una sesión + vídeo demo autoalojado de 22 s (`assets/video/demo-{es,en}.mp4`, WebP `poster`, subtítulos WebVTT, `loading="lazy"` + `preload="none"`, cero JS y cero peticiones externas).
+1. **Portada**: titular, entradilla, Google Play, enlace al vídeo (#demo) y cuatro ventajas. La barra va horizontal bajo el titular. La sesión se ve a la derecha en escritorio y debajo en móvil. La marca se lee también en móvil.
+2. **Cómo funciona**: titular + 3 pasos en el orden de una sesión + vídeo demo autoalojado de 22 s (`assets/video/demo-{es,en}.mp4`, WebP `poster`, subtítulos WebVTT, `loading="lazy"` + `preload="none"`, sin peticiones externas).
 3. **La app** (`#app`): titular + lista de 8 funciones con la forma de las filas de la app (número condensado y texto; sin disco de color: los colores de los discos solo marcan datos). El selector de ejercicios acompaña a la lista y se muestra completo.
 4. **Preguntas** (`#preguntas`): titular + 5 respuestas en dos columnas en escritorio.
 5. **Tus datos** (`#privacidad`): titular + entradilla. La política íntegra (`#politica`) va al lado en escritorio y debajo en móvil.
@@ -28,8 +28,7 @@ Llano y modesto: describe lo que hace la app como lo contaría quien la hizo par
 7. Pie: marca, nota de autoría con fecha de actualización, Ko-fi, incidencias, privacidad y llms.txt.
 
 ## Movimiento (2026-10-20)
-Un momento orquestado al cargar y un detalle ligado al scroll. Todo es CSS
-puro: sin JS, y sin soporte el contenido se ve igual y completo. Con
+Un momento orquestado al cargar y un detalle ligado al scroll. La animación de la barra y el titular de apoyo usan CSS. El vídeo se reproduce silenciado al entrar en pantalla y se pausa al salir mediante `assets/demo.js`. Sin JavaScript se usan los controles nativos. Con
 `prefers-reduced-motion` no se mueve nada.
 - **Carga de la barra**: cada par de discos entra rápido y «pesa» al llegar
   (rebote de 5 px), de dentro a fuera, 110 ms entre pares. Con el último puesto,
@@ -60,7 +59,7 @@ puro: sin JS, y sin soporte el contenido se ve igual y completo. Con
 - Cero peticiones externas: fuente, iconos e imágenes servidos desde el repo.
 
 ## SEO y GEO (2026-11-14)
-Títulos y descripciones por idioma con «Android» y «sin conexión/offline»: lo que alguien buscaría. Tres nodos JSON-LD por portada (`SoftwareApplication` con `softwareVersion`, `screenshot` e `installUrl`; `FAQPage`; `HowTo` con los 3 pasos). `robots` con `max-image-preview:large`, `og:image:alt` y títulos de Twitter. `llms.txt` con los hechos y enlaces por idioma. Sin JS ni peticiones externas: todo el contenido está en el HTML.
+Títulos y descripciones por idioma con «Android» y «sin conexión/offline»: lo que alguien buscaría. Tres nodos JSON-LD por portada (`SoftwareApplication` con `softwareVersion`, `screenshot` e `installUrl`; `FAQPage`; `HowTo` con los 3 pasos). `robots` con `max-image-preview:large`, `og:image:alt` y títulos de Twitter. `llms.txt` con los hechos y enlaces por idioma. Todo el contenido está en el HTML y se sirve desde el mismo dominio.
 
 ## Verificación antes de publicar
 1. `node build/build.mjs` y `node build/check.mjs`.

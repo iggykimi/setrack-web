@@ -82,7 +82,9 @@ function checkMarkup(html, pageRel) {
     if (!ids.includes(hash)) fail(`${pageRel}: link to missing #${hash}`)
   }
   const scripts = (html.match(/<script/g) ?? []).length
-  if (scripts > 1) fail(`${pageRel}: ${scripts} scripts, the site is JavaScript-free`)
+  const home = html.includes('<video ')
+  const demo = '<script src="' + '../'.repeat(pageRel.split('/').length - 1) + 'assets/demo.js"></script>'
+  if (home ? scripts !== 2 || !html.includes(demo) : scripts > 1) fail(`${pageRel}: unexpected scripts`)
   if (/[?&](utm_|fbclid)/.test(html)) fail(`${pageRel}: tracking parameter in a link`)
   if (/(undefined|NaN|\[object Object\])/.test(html) || /\b(TODO|FIXME)\b/.test(html)) fail(`${pageRel}: placeholder text in the output`)
   for (const img of html.matchAll(/<img\s[^>]*>/g)) {
@@ -232,7 +234,7 @@ const apoyoLineHeight = Number(apoyoH2.match(/line-height:\s*([\d.]+)/)?.[1])
 if (!(apoyoLineHeight >= 1.02)) {
   fail('site.css: .apoyo h2 needs line-height >= 1.02, or background-clip: text cuts the ink')
 }
-for (const file of ['assets/icon.svg', 'assets/favicon.svg', 'fonts/archivo-latin.woff2', 'robots.txt']) {
+for (const file of ['assets/demo.js', 'assets/icon.svg', 'assets/favicon.svg', 'fonts/archivo-latin.woff2', 'robots.txt']) {
   if (!existsSync(join(ROOT, file))) fail(`${file}: missing`)
 }
 

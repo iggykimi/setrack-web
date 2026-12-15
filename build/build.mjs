@@ -18,7 +18,7 @@ const up = (path) => '../'.repeat(path.split('/').filter(Boolean).length)
 const HEIGHTS = [60, 54, 48, 42, 36]
 const PLATES = ['push', 'pull', 'legs', 'core', 'push']
 function barbell(label) {
-  const W = 472, MID = 32, PW = 10, GAP = 3, SLEEVE = 96
+  const W = 320, MID = 32, PW = 10, GAP = 3, SLEEVE = 96
   const pairs = PLATES.map((region, i) => {
     const h = HEIGHTS[i], off = i * (PW + GAP), y = MID - h / 2
     return `<g class="par" style="--i:${i}" data-region="${region}">` +
@@ -187,6 +187,7 @@ ${header({ t, code, path: t.path, kind: 'home' })}
   <section class="portada envoltura" aria-labelledby="t-portada">
     <div class="portada-texto">
       <h1 id="t-portada">${twoLines(t.hero)}</h1>
+      ${barbell(t.barLabel)}
       <p class="entrada">${esc(t.lead)}</p>
       <div class="acciones">
         <a class="play" href="${LINKS.play}&amp;hl=${t.htmlLang}&amp;referrer=utm_source%3Dsetrack_web%26utm_medium%3Dlanding%26utm_campaign%3Dhero">${esc(t.play)}</a>
@@ -197,7 +198,6 @@ ${header({ t, code, path: t.path, kind: 'home' })}
       </ul>
     </div>
     <div class="sesion">
-      ${barbell(t.barLabel)}
       <figure class="pantalla">${img('sesion', t.altSession)}</figure>
     </div>
   </section>
@@ -208,7 +208,7 @@ ${header({ t, code, path: t.path, kind: 'home' })}
       ${t.how.map(([title, text], i) => `<li><span class="n" aria-hidden="true">0${i + 1}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></li>`).join('\n      ')}
     </ol>
     <figure class="demo">
-      <video id="demo" controls loading="lazy" preload="none" playsinline width="1920" height="1080" poster="${base}assets/video/poster-${vLang}.webp" aria-describedby="demo-pie">
+      <video id="demo" controls muted loading="lazy" preload="none" playsinline width="1920" height="1080" poster="${base}assets/video/poster-${vLang}.webp" aria-describedby="demo-pie">
         <source src="${base}assets/video/demo-${vLang}.mp4" type="video/mp4">
         <track src="${base}assets/video/demo-${vLang}.vtt" kind="captions" srclang="${vLang}" label="${vTrackLabel}">
       </video>
@@ -251,6 +251,7 @@ ${header({ t, code, path: t.path, kind: 'home' })}
   </section>
 </main>
 ${footer(t, base)}
+<script src="${base}assets/demo.js"></script>
 </body>
 </html>
 `

@@ -35,7 +35,7 @@ SetRack is developed with AI coding agents. They work under a written `CLAUDE.md
 
 ## This repository
 
-This is the source of the website. It is static HTML with no JavaScript and no external requests.
+This is the source of the website. All content is static HTML with no external requests. A local script plays the muted demo as it scrolls into view unless reduced motion or data saving is enabled. Native controls work without JavaScript.
 
 - `index.html` and `en/`, `pt/`, `de/`, `fr/`, `it/`, `pl/`, `nl/`, `ja/`, `ko/`, `zh-tw/` hold the home page in 11 languages. Spanish is at the root.
 - Each language has a privacy policy page, for example `privacidad/` and `en/privacy/`. The home page also carries the full policy, because `/` is the URL registered in Google Play.
