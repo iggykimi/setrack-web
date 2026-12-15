@@ -18,7 +18,7 @@ const up = (path) => '../'.repeat(path.split('/').filter(Boolean).length)
 const HEIGHTS = [60, 54, 48, 42, 36]
 const PLATES = ['push', 'pull', 'legs', 'core', 'push']
 function barbell(label) {
-  const W = 320, MID = 32, PW = 10, GAP = 3, SLEEVE = 96
+  const W = 472, MID = 32, PW = 10, GAP = 3, SLEEVE = 96
   const pairs = PLATES.map((region, i) => {
     const h = HEIGHTS[i], off = i * (PW + GAP), y = MID - h / 2
     return `<g class="par" style="--i:${i}" data-region="${region}">` +
@@ -26,7 +26,7 @@ function barbell(label) {
       `<rect class="der" x="${W - SLEEVE + off + 10}" y="${y}" width="${PW}" height="${h}" rx="3"/></g>`
   }).join('')
   return `<svg class="barra" viewBox="0 0 ${W} 64" role="img" aria-label="${esc(label)}"><g class="cuerpo">` +
-    `<rect x="4" y="29.5" width="312" height="5" rx="2.5" fill="var(--line)"/>` +
+    `<rect x="4" y="29.5" width="${W - 8}" height="5" rx="2.5" fill="var(--line)"/>` +
     `<rect x="${SLEEVE - 8}" y="25" width="6" height="14" rx="2" fill="var(--dust)"/>` +
     `<rect x="${W - SLEEVE + 2}" y="25" width="6" height="14" rx="2" fill="var(--dust)"/>${pairs}</g>` +
     // Where the last (outermost) pair lands.
@@ -175,7 +175,7 @@ function home(code) {
   const img = (name, alt) => {
     const file = `assets/img/${code}-${name}.webp`
     const { width, height } = webpSize(join(ROOT, file))
-    return `<img src="${base}${file}" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`
+    return `<img src="${base}${file}" alt="${esc(alt)}" width="${width}" height="${height}" ${name === 'sesion' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
   }
   const features = t.features.map(([f, d], i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><span><strong>${esc(f)}</strong> ${esc(d)}</span></li>`).join('\n      ')
   const vLang = code === 'es' ? 'es' : 'en'
@@ -185,19 +185,20 @@ function home(code) {
 ${header({ t, code, path: t.path, kind: 'home' })}
 <main id="contenido" tabindex="-1">
   <section class="portada envoltura" aria-labelledby="t-portada">
-    <h1 id="t-portada">${twoLines(t.hero)}</h1>
-    ${barbell(t.barLabel)}
-    <div class="portada-pie">
-      <div class="portada-texto">
-        <p class="entrada">${esc(t.lead)}</p>
-        <ul class="confianza">
-          ${t.trust.map((x) => `<li>${esc(x)}</li>`).join('\n          ')}
-        </ul>
-      </div>
+    <div class="portada-texto">
+      <h1 id="t-portada">${twoLines(t.hero)}</h1>
+      <p class="entrada">${esc(t.lead)}</p>
       <div class="acciones">
         <a class="play" href="${LINKS.play}&amp;hl=${t.htmlLang}&amp;referrer=utm_source%3Dsetrack_web%26utm_medium%3Dlanding%26utm_campaign%3Dhero">${esc(t.play)}</a>
-        <a class="cafe" href="${LINKS.kofi}">${esc(t.kofi)}</a>
+        <a class="ver-demo" href="#demo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="currentColor" d="M4 2L16 9 4 16Z"/></svg>${esc(t.watch)} <span>0:22</span></a>
       </div>
+      <ul class="confianza">
+        ${t.trust.map((x) => `<li>${esc(x)}</li>`).join('\n        ')}
+      </ul>
+    </div>
+    <div class="sesion">
+      ${barbell(t.barLabel)}
+      <figure class="pantalla">${img('sesion', t.altSession)}</figure>
     </div>
   </section>
 
@@ -207,7 +208,7 @@ ${header({ t, code, path: t.path, kind: 'home' })}
       ${t.how.map(([title, text], i) => `<li><span class="n" aria-hidden="true">0${i + 1}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></li>`).join('\n      ')}
     </ol>
     <figure class="demo">
-      <video controls loading="lazy" preload="none" playsinline width="1920" height="1080" poster="${base}assets/video/poster-${vLang}.webp" aria-describedby="demo-pie">
+      <video id="demo" controls loading="lazy" preload="none" playsinline width="1920" height="1080" poster="${base}assets/video/poster-${vLang}.webp" aria-describedby="demo-pie">
         <source src="${base}assets/video/demo-${vLang}.mp4" type="video/mp4">
         <track src="${base}assets/video/demo-${vLang}.vtt" kind="captions" srclang="${vLang}" label="${vTrackLabel}">
       </video>
@@ -222,10 +223,7 @@ ${header({ t, code, path: t.path, kind: 'home' })}
       ${features}
       </ol>
     </div>
-    <div class="pantallas">
-      <figure class="pantalla principal">${img('sesion', t.altSession)}</figure>
-      <figure class="pantalla segunda">${img('selector', t.altPicker)}</figure>
-    </div>
+    <figure class="pantalla selector">${img('selector', t.altPicker)}</figure>
   </section>
 
   <section class="preguntas envoltura" id="preguntas" aria-labelledby="t-preguntas">

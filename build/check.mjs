@@ -98,7 +98,8 @@ function checkMarkup(html, pageRel) {
     if (width !== actual.width || height !== actual.height) {
       fail(`${pageRel}: ${src} is ${actual.width}×${actual.height}, markup says ${width}×${height}`)
     }
-    if (src.includes('assets/img/') && !/\sloading="lazy"/.test(tag)) fail(`${pageRel}: screenshot ${src} is not lazy`)
+    if (src.endsWith('-sesion.webp') && !tag.includes('fetchpriority="high"')) fail(`${pageRel}: missing priority on ${src}`)
+    if (src.endsWith('-selector.webp') && !/\sloading="lazy"/.test(tag)) fail(`${pageRel}: screenshot ${src} is not lazy`)
   }
 }
 
@@ -145,6 +146,7 @@ function verifyPage(code, kind) {
     if ((html.match(/\shref="#app"/g) ?? []).length !== 1) fail(`${rel}: section nav does not link to #app`)
     if ((html.match(/\shref="#preguntas"/g) ?? []).length !== 1) fail(`${rel}: section nav does not link to #preguntas`)
     if ((html.match(/\shref="#privacidad"/g) ?? []).length !== 1) fail(`${rel}: section nav does not link to #privacidad`)
+    if (!html.includes('href="#demo"') || !html.includes('<video id="demo"')) fail(`${rel}: missing direct link to the demo`)
     const trust = html.match(/<ul class="confianza">([\s\S]*?)<\/ul>/)?.[1] ?? ''
     if ((trust.match(/<li>/g) ?? []).length !== 4) fail(`${rel}: expected 4 trust chips`)
     const steps = html.match(/<ol class="pasos">([\s\S]*?)<\/ol>/)?.[1] ?? ''

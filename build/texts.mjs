@@ -18,7 +18,8 @@ export const LANGS = {
     navLabel: 'Secciones',
     trust: ['Gratis', 'Sin conexión', 'Sin cuenta', 'Sin anuncios'],
     hero: ['Un diario de gimnasio', 'sencillo.'],
-    lead: 'SetRack es un diario de gimnasio para Android que funciona sin internet. Apunta tus series y mira cómo avanzas; tus datos se quedan en el móvil.',
+    lead: 'Apunta el peso y las repeticiones de cada serie y compara tus entrenos. SetRack guarda tus datos en tu móvil Android.',
+    watch: 'Ver demo',
     play: 'Disponible en Google Play',
     kofi: 'Invítame a un café',
     barLabel: 'Una barra cargada con cinco discos de colores, el símbolo de SetRack.',
@@ -63,7 +64,7 @@ export const LANGS = {
     },
     supportTitle: 'Es gratis.',
     supportLead: 'La hice para entrenar yo y la comparto. Si te resulta útil, puedes invitarme a un café.',
-    footer: { issues: 'Incidencias', privacy: 'Privacidad', note: 'Hecho por iggykimi. Actualizado el 1 de diciembre de 2026.' },
+    footer: { issues: 'Incidencias', privacy: 'Privacidad', note: 'Hecho por iggykimi. Actualizado el 15 de diciembre de 2026.' },
   },
 
   en: {
@@ -80,7 +81,8 @@ export const LANGS = {
     navLabel: 'Sections',
     trust: ['Free', 'Offline', 'No account', 'No ads'],
     hero: ['A simple', 'gym log.'],
-    lead: 'SetRack is a gym log for Android that works without internet. Write down your sets and see how you progress; your data stays on your phone.',
+    lead: 'Log weights and reps for each set and compare workouts. SetRack keeps your data on your Android phone.',
+    watch: 'Watch demo',
     play: 'Get it on Google Play',
     kofi: 'Buy me a coffee',
     barLabel: 'A barbell loaded with five coloured plates, the SetRack symbol.',
@@ -125,7 +127,7 @@ export const LANGS = {
     },
     supportTitle: 'It’s free.',
     supportLead: 'I made it for my own training and I’m sharing it. If you find it useful, you can buy me a coffee.',
-    footer: { issues: 'Issues', privacy: 'Privacy', note: 'Made by iggykimi. Updated 1 December 2026.' },
+    footer: { issues: 'Issues', privacy: 'Privacy', note: 'Made by iggykimi. Updated 15 December 2026.' },
   },
 
   pt: {
@@ -143,6 +145,7 @@ export const LANGS = {
     trust: ['Gratuito', 'Sem internet', 'Sem conta', 'Sem anúncios'],
     hero: ['Um diário de academia', 'simples.'],
     lead: 'O SetRack é um diário de academia para Android que funciona sem internet. Anote suas séries e veja como evolui; seus dados ficam no celular.',
+    watch: 'Ver demo',
     play: 'Disponível no Google Play',
     kofi: 'Me pague um café',
     barLabel: 'Uma barra carregada com cinco anilhas coloridas, o símbolo do SetRack.',
@@ -187,7 +190,7 @@ export const LANGS = {
     },
     supportTitle: 'É gratuito.',
     supportLead: 'Fiz para os meus treinos e estou compartilhando. Se for útil para você, pode me pagar um café.',
-    footer: { issues: 'Problemas', privacy: 'Privacidade', note: 'Feito por iggykimi. Atualizado em 1 de dezembro de 2026.' },
+    footer: { issues: 'Problemas', privacy: 'Privacidade', note: 'Feito por iggykimi. Atualizado em 15 de dezembro de 2026.' },
   },
 
   de: {
@@ -205,6 +208,7 @@ export const LANGS = {
     trust: ['Kostenlos', 'Offline', 'Kein Konto', 'Keine Werbung'],
     hero: ['Ein einfaches', 'Trainings­tagebuch.'],
     lead: 'SetRack ist ein Trainingstagebuch für Android, das ohne Internet funktioniert. Trag deine Sätze ein und sieh, wie du vorankommst; deine Daten bleiben auf dem Handy.',
+    watch: 'Demo ansehen',
     play: 'Jetzt bei Google Play',
     kofi: 'Spendier mir einen Kaffee',
     barLabel: 'Eine Langhantel mit fünf farbigen Scheiben, das Symbol von SetRack.',
@@ -249,7 +253,7 @@ export const LANGS = {
     },
     supportTitle: 'Es ist kostenlos.',
     supportLead: 'Ich habe sie für mein eigenes Training gebaut und teile sie. Wenn sie dir hilft, kannst du mich auf einen Kaffee einladen.',
-    footer: { issues: 'Probleme melden', privacy: 'Datenschutz', note: 'Von iggykimi. Aktualisiert am 1. Dezember 2026.' },
+    footer: { issues: 'Probleme melden', privacy: 'Datenschutz', note: 'Von iggykimi. Aktualisiert am 15. Dezember 2026.' },
   },
 
   fr: {
@@ -267,6 +271,7 @@ export const LANGS = {
     trust: ['Gratuit', 'Hors ligne', 'Sans compte', 'Sans publicité'],
     hero: ['Un carnet', 'de muscu simple.'],
     lead: 'SetRack est un carnet de muscu pour Android qui marche sans internet. Note tes séries et vois ta progression ; tes données restent sur ton téléphone.',
+    watch: 'Voir la démo',
     play: 'Disponible sur Google Play',
     kofi: 'Offre-moi un café',
     barLabel: 'Une barre chargée de cinq disques de couleur, le symbole de SetRack.',
@@ -311,7 +316,7 @@ export const LANGS = {
     },
     supportTitle: 'C’est gratuit.',
     supportLead: 'Je l’ai faite pour mes propres séances et je la partage. Si elle t’est utile, tu peux m’offrir un café.',
-    footer: { issues: 'Signaler un problème', privacy: 'Confidentialité', note: 'Fait par iggykimi. Mis à jour le 1er décembre 2026.' },
+    footer: { issues: 'Signaler un problème', privacy: 'Confidentialité', note: 'Fait par iggykimi. Mis à jour le 15 décembre 2026.' },
   },
 
   it: {
@@ -329,6 +334,7 @@ export const LANGS = {
     trust: ['Gratis', 'Offline', 'Senza account', 'Senza pubblicità'],
     hero: ['Un diario di palestra', 'semplice.'],
     lead: 'SetRack è un diario di palestra per Android che funziona senza internet. Segna le serie e guarda i progressi; i dati restano sul telefono.',
+    watch: 'Guarda la demo',
     play: 'Disponibile su Google Play',
     kofi: 'Offrimi un caffè',
     barLabel: 'Un bilanciere carico di cinque dischi colorati, il simbolo di SetRack.',
@@ -373,7 +379,7 @@ export const LANGS = {
     },
     supportTitle: 'È gratis.',
     supportLead: 'L’ho fatta per i miei allenamenti e la condivido. Se ti è utile, puoi offrirmi un caffè.',
-    footer: { issues: 'Segnalazioni', privacy: 'Privacy', note: 'Fatto da iggykimi. Aggiornato il 1 dicembre 2026.' },
+    footer: { issues: 'Segnalazioni', privacy: 'Privacy', note: 'Fatto da iggykimi. Aggiornato il 15 dicembre 2026.' },
   },
 
   pl: {
@@ -391,6 +397,7 @@ export const LANGS = {
     trust: ['Darmowa', 'Bez internetu', 'Bez konta', 'Bez reklam'],
     hero: ['Prosty dziennik', 'treningowy.'],
     lead: 'SetRack to dziennik treningowy na Androida, który działa bez internetu. Zapisuj serie i sprawdzaj postępy; dane zostają w telefonie.',
+    watch: 'Zobacz demo',
     play: 'Pobierz z Google Play',
     kofi: 'Postaw mi kawę',
     barLabel: 'Sztanga obciążona pięcioma kolorowymi talerzami, symbol SetRack.',
@@ -435,7 +442,7 @@ export const LANGS = {
     },
     supportTitle: 'Jest darmowy.',
     supportLead: 'Zrobiłem go na swoje treningi i dzielę się nim. Jeśli ci się przyda, możesz postawić mi kawę.',
-    footer: { issues: 'Zgłoszenia', privacy: 'Prywatność', note: 'Autor: iggykimi. Aktualizacja: 1 grudnia 2026.' },
+    footer: { issues: 'Zgłoszenia', privacy: 'Prywatność', note: 'Autor: iggykimi. Aktualizacja: 15 grudnia 2026.' },
   },
 
   nl: {
@@ -453,6 +460,7 @@ export const LANGS = {
     trust: ['Gratis', 'Offline', 'Geen account', 'Geen advertenties'],
     hero: ['Een eenvoudig', 'trainingslogboek.'],
     lead: 'SetRack is een trainingslogboek voor Android dat zonder internet werkt. Noteer je sets en zie je voortgang; je gegevens blijven op je telefoon.',
+    watch: 'Bekijk demo',
     play: 'Downloaden op Google Play',
     kofi: 'Trakteer me op een koffie',
     barLabel: 'Een halter met vijf gekleurde schijven, het symbool van SetRack.',
@@ -497,7 +505,7 @@ export const LANGS = {
     },
     supportTitle: 'Het is gratis.',
     supportLead: 'Ik maakte het voor mijn eigen training en deel het. Als je er iets aan hebt, kun je me op een koffie trakteren.',
-    footer: { issues: 'Meldingen', privacy: 'Privacy', note: 'Gemaakt door iggykimi. Bijgewerkt op 1 December 2026.' },
+    footer: { issues: 'Meldingen', privacy: 'Privacy', note: 'Gemaakt door iggykimi. Bijgewerkt op 15 December 2026.' },
   },
 
   ja: {
@@ -515,6 +523,7 @@ export const LANGS = {
     trust: ['無料', 'オフライン', 'アカウント不要', '広告なし'],
     hero: ['シンプルな', '筋トレ記録。'],
     lead: 'SetRack は、インターネットなしで使える Android 向けの筋トレ記録アプリです。セットを記録して伸びを確認できます。データはスマホに残ります。',
+    watch: 'デモを見る',
     play: 'Google Play で手に入れよう',
     kofi: 'コーヒーをおごる',
     barLabel: '色のついた5枚のプレートを付けたバーベル。SetRack のシンボルです。',
@@ -559,7 +568,7 @@ export const LANGS = {
     },
     supportTitle: '無料です。',
     supportLead: '自分のトレーニング用に作り、公開しています。役に立ったら、コーヒーをおごってもらえるとうれしいです。',
-    footer: { issues: '不具合報告', privacy: 'プライバシー', note: '作成: iggykimi。2026年12月1日更新。' },
+    footer: { issues: '不具合報告', privacy: 'プライバシー', note: '作成: iggykimi。2026年12月15日更新。' },
   },
 
   ko: {
@@ -577,6 +586,7 @@ export const LANGS = {
     trust: ['무료', '오프라인', '계정 불필요', '광고 없음'],
     hero: ['심플한', '헬스 운동 기록.'],
     lead: 'SetRack은 인터넷 없이 쓰는 Android용 헬스 운동 기록 앱이에요. 세트를 기록하고 성장을 확인하세요. 데이터는 휴대폰에 남아요.',
+    watch: '데모 보기',
     play: 'Google Play에서 받기',
     kofi: '커피 한 잔 사 주기',
     barLabel: '색깔 원판 다섯 개를 끼운 바벨, SetRack의 상징이에요.',
@@ -621,7 +631,7 @@ export const LANGS = {
     },
     supportTitle: '무료예요.',
     supportLead: '제 운동 기록을 위해 만들고 공유하고 있어요. 유용했다면 Ko-fi에서 커피 한 잔 사 주세요.',
-    footer: { issues: '문제 신고', privacy: '개인정보', note: '만든 사람: iggykimi. 2026년 12월 1일 업데이트.' },
+    footer: { issues: '문제 신고', privacy: '개인정보', note: '만든 사람: iggykimi. 2026년 12월 15일 업데이트.' },
   },
 
   'zh-Hant': {
@@ -639,6 +649,7 @@ export const LANGS = {
     trust: ['免費', '離線', '免帳號', '無廣告'],
     hero: ['簡單的', '健身紀錄。'],
     lead: 'SetRack 是 Android 的離線健身紀錄 App。記錄每組訓練、看看自己的進步，資料只留在手機裡。',
+    watch: '觀看示範',
     play: '在 Google Play 取得',
     kofi: '請我喝杯咖啡',
     barLabel: '裝上五片彩色槓片的槓鈴，SetRack 的標誌。',
@@ -683,7 +694,7 @@ export const LANGS = {
     },
     supportTitle: '免費。',
     supportLead: '這是我為自己的訓練做的，分享給大家。如果對你有幫助，可以請我喝杯咖啡。',
-    footer: { issues: '問題回報', privacy: '隱私權', note: '由 iggykimi 製作。2026 年 12 月 1 日更新。' },
+    footer: { issues: '問題回報', privacy: '隱私權', note: '由 iggykimi 製作。2026 年 12 月 15 日更新。' },
   },
 }
 
