@@ -214,13 +214,6 @@ ${header({ t, code, path: t.path, kind: 'home' })}
       </video>
       <figcaption id="demo-pie">${esc(t.videoCaption)}</figcaption>
     </figure>
-    <div class="demo-install">
-      <img src="${base}assets/play-qr.png" alt="" width="116" height="116" loading="lazy">
-      <div>
-        <p>${esc(t.scan)}</p>
-        <a class="play" href="${LINKS.play}&amp;hl=${t.htmlLang}&amp;referrer=utm_source%3Dsetrack_web%26utm_medium%3Dlanding%26utm_campaign%3Ddemo">${esc(t.play)}</a>
-      </div>
-    </div>
   </section>
 
   <section class="app envoltura" id="app" aria-labelledby="t-app">
