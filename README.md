@@ -1,6 +1,8 @@
-# SetRack
+# SetRack · Offline gym log and workout tracker for Android
 
-SetRack is a gym log for Android that keeps your sets and progress on your phone, with no account.
+Log sets, reps and weights on your phone, check your last workout and track strength over time. SetRack works offline without an account. You can back up your training history or export it to CSV.
+
+This repository contains the public website and privacy policy. Install the Android app from Google Play.
 
 - Google Play: https://play.google.com/store/apps/details?id=com.setrack.app
 - Website: https://iggykimi.github.io/setrack-web/
