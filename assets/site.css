@@ -418,3 +418,15 @@ body:lang(zh-Hant) .apoyo h2 { line-height: 1.12; }
   .marca { font-size: 19px; }
   .demo video { border-radius: 18px; }
 }
+
+.demo-install {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.demo-install p { margin-bottom: 12px; }
+@media (max-width: 760px), (pointer: coarse) {
+  .demo-install img, .demo-install p { display: none; }
+}
