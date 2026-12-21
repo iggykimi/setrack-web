@@ -46,8 +46,8 @@ for (const code of CODES) {
   if (t.title.length > 70) fail(`${code}: title is ${t.title.length} chars`)
   if (t.description.length < 30 || t.description.length > 170) fail(`${code}: description is ${t.description.length} chars`)
   if (t.features.length !== 8) fail(`${code}: expected 8 features, found ${t.features.length}`)
-  if (FAQ[code].items.length !== 5) fail(`${code}: expected 5 questions, found ${FAQ[code].items.length}`)
-  if (!FAQ[code].items[0][1].includes('17')) fail(`${code}: first answer does not state the 17 app languages`)
+  if (FAQ[code].items.length !== 6) fail(`${code}: expected 6 questions, found ${FAQ[code].items.length}`)
+  if (!FAQ[code].items[0][1].includes('22')) fail(`${code}: first answer does not state the 22 app languages`)
   for (const [q, a] of FAQ[code].items) {
     if (!q.trim() || !a.trim()) fail(`${code}: empty question or answer`)
     if (a.length < 20) fail(`${code}: answer too short: ${q}`)
@@ -143,12 +143,13 @@ function verifyPage(code, kind) {
 
   const faqCount = (html.match(/<dt>/g) ?? []).length
   if (kind === 'home') {
-    if (faqCount !== 5) fail(`${rel}: ${faqCount} questions, expected 5`)
+    if (faqCount !== 6) fail(`${rel}: ${faqCount} questions, expected 6`)
     if ((html.match(/<nav class="secciones"/g) ?? []).length !== 1) fail(`${rel}: missing section nav`)
     if ((html.match(/\shref="#app"/g) ?? []).length !== 1) fail(`${rel}: section nav does not link to #app`)
     if ((html.match(/\shref="#preguntas"/g) ?? []).length !== 1) fail(`${rel}: section nav does not link to #preguntas`)
     if ((html.match(/\shref="#privacidad"/g) ?? []).length !== 1) fail(`${rel}: section nav does not link to #privacidad`)
     if (!html.includes('href="#demo"') || !html.includes('<video id="demo"')) fail(`${rel}: missing direct link to the demo`)
+    if (!html.includes('demo/"')) fail(`${rel}: missing link to the interactive web demo`)
     const trust = html.match(/<ul class="confianza">([\s\S]*?)<\/ul>/)?.[1] ?? ''
     if ((trust.match(/<li>/g) ?? []).length !== 4) fail(`${rel}: expected 4 trust chips`)
     const steps = html.match(/<ol class="pasos">([\s\S]*?)<\/ol>/)?.[1] ?? ''
@@ -170,7 +171,7 @@ function verifyPage(code, kind) {
         if (data[0]?.['@type'] !== 'SoftwareApplication') fail(`${rel}: first JSON-LD node is not SoftwareApplication`)
         if (data[1]?.['@type'] !== 'FAQPage') fail(`${rel}: second JSON-LD node is not FAQPage`)
         if (data[2]?.['@type'] !== 'HowTo') fail(`${rel}: third JSON-LD node is not HowTo`)
-        if (data[1]?.mainEntity?.length !== 5) fail(`${rel}: FAQPage does not hold 5 questions`)
+        if (data[1]?.mainEntity?.length !== 6) fail(`${rel}: FAQPage does not hold 6 questions`)
         if (data[2]?.step?.length !== 3) fail(`${rel}: HowTo does not hold 3 steps`)
         if (data[0]?.inLanguage !== t.htmlLang || data[2]?.inLanguage !== t.htmlLang) fail(`${rel}: JSON-LD inLanguage mismatch`)
         if (data[0]?.dateModified !== UPDATED) fail(`${rel}: JSON-LD dateModified is not ${UPDATED}`)
@@ -223,7 +224,9 @@ for (const code of CODES) {
   if (!llms.includes(home)) fail(`llms.txt: missing ${home}`)
   if (!llms.includes(privacy)) fail(`llms.txt: missing ${privacy}`)
 }
-if (!llms.includes('17')) fail('llms.txt: does not state the 17 app languages')
+if (!llms.includes('22')) fail('llms.txt: does not state the 22 app languages')
+if (!llms.includes(`${SITE}demo/`)) fail('llms.txt: missing interactive demo link')
+if (!llms.includes(`${SITE}pricing.md`)) fail('llms.txt: missing pricing.md link')
 if (!llms.includes(UPDATED)) fail(`llms.txt: not dated ${UPDATED}`)
 
 const css = read('assets/site.css')
@@ -234,7 +237,7 @@ const apoyoLineHeight = Number(apoyoH2.match(/line-height:\s*([\d.]+)/)?.[1])
 if (!(apoyoLineHeight >= 1.02)) {
   fail('site.css: .apoyo h2 needs line-height >= 1.02, or background-clip: text cuts the ink')
 }
-for (const file of ['assets/demo.js', 'assets/icon.svg', 'assets/favicon.svg', 'fonts/archivo-latin.woff2', 'robots.txt']) {
+for (const file of ['assets/demo.js', 'assets/icon.svg', 'assets/favicon.svg', 'fonts/archivo-latin.woff2', 'robots.txt', 'pricing.md', 'demo/index.html']) {
   if (!existsSync(join(ROOT, file))) fail(`${file}: missing`)
 }
 

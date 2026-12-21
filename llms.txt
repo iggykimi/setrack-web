@@ -1,36 +1,37 @@
 ﻿# SetRack
 
-> Android gym log. Fully offline: no account, no ads, no trackers and no internet
-> permission. Data lives only on the phone. Free.
-> Last reviewed: 2026-12-20.
+> Offline-first Android gym log and workout tracker. Free ($0 forever), no account,
+> no subscription, no ads, no trackers, and no Android INTERNET permission.
+> Every workout and measurement stays on the phone, with free JSON backup and CSV export.
+> Last reviewed: 2026-12-21.
 
 ## Pages
 
 - [Español](https://iggykimi.github.io/setrack-web/) · [English](https://iggykimi.github.io/setrack-web/en/) · [Português](https://iggykimi.github.io/setrack-web/pt/) · [Deutsch](https://iggykimi.github.io/setrack-web/de/) · [Français](https://iggykimi.github.io/setrack-web/fr/) · [Italiano](https://iggykimi.github.io/setrack-web/it/) · [Polski](https://iggykimi.github.io/setrack-web/pl/) · [Nederlands](https://iggykimi.github.io/setrack-web/nl/) · [日本語](https://iggykimi.github.io/setrack-web/ja/) · [한국어](https://iggykimi.github.io/setrack-web/ko/) · [繁體中文](https://iggykimi.github.io/setrack-web/zh-tw/)
-- Privacy policy: [es](https://iggykimi.github.io/setrack-web/privacidad/) · [en](https://iggykimi.github.io/setrack-web/en/privacy/) · [pt](https://iggykimi.github.io/setrack-web/pt/privacidade/) · [de](https://iggykimi.github.io/setrack-web/de/datenschutz/) · [fr](https://iggykimi.github.io/setrack-web/fr/confidentialite/) · [it](https://iggykimi.github.io/setrack-web/it/privacy/) · [pl](https://iggykimi.github.io/setrack-web/pl/prywatnosc/) · [nl](https://iggykimi.github.io/setrack-web/nl/privacy/) · [ja](https://iggykimi.github.io/setrack-web/ja/privacy/) · [ko](https://iggykimi.github.io/setrack-web/ko/privacy/) · [zh-tw](https://iggykimi.github.io/setrack-web/zh-tw/privacy/). Each home page also carries the full text (#privacidad).
+- Interactive web demo (try the real PWA in a browser, no install): [Try SetRack](https://iggykimi.github.io/setrack-web/demo/)
+- Machine-readable pricing & included features: [pricing.md](https://iggykimi.github.io/setrack-web/pricing.md)
+- Privacy policy: [es](https://iggykimi.github.io/setrack-web/privacidad/) · [en](https://iggykimi.github.io/setrack-web/en/privacy/) · [pt](https://iggykimi.github.io/setrack-web/pt/privacidade/) · [de](https://iggykimi.github.io/setrack-web/de/datenschutz/) · [fr](https://iggykimi.github.io/setrack-web/fr/confidentialite/) · [it](https://iggykimi.github.io/setrack-web/it/privacy/) · [pl](https://iggykimi.github.io/setrack-web/pl/prywatnosc/) · [nl](https://iggykimi.github.io/setrack-web/nl/privacy/) · [ja](https://iggykimi.github.io/setrack-web/ja/privacy/) · [ko](https://iggykimi.github.io/setrack-web/ko/privacy/) · [zh-tw](https://iggykimi.github.io/setrack-web/zh-tw/privacy/). Each home page also carries the full policy (`#privacidad`).
 
-## Verifiable facts (checked 2026-12-09)
+## Verifiable facts (checked 2026-12-21)
 
-- Version 1.0.22 on Google Play (versionCode 355).
-- How it works: pick a daily proposal (routine or learned split), a free session or a 2-tap Quick Log; log weight & reps (including unilateral L/R), timed sets with stopwatch, or 1-tap care/mobility checks. Android launcher shortcuts open Train or History directly. A self-hosted 22-second real-app walkthrough video (with WebVTT captions) is embedded under #como.
-- Sections: features, how it works, questions, data with the full policy, support.
+- **Pricing:** Free ($0), no subscription, no paywalls, no ads, no routine limit. Voluntary Ko-fi support unlocks nothing extra.
+- **Google Play:** https://play.google.com/store/apps/details?id=com.setrack.app (Android, production version 1.0.26 / vc359; next release 1.0.27 adds 5 new languages and the optional smartwatch reminder, already live in the browser demo).
+- **Permissions:** The release APK declares no `INTERNET` permission. Its only Android permission is `VIBRATE` (subtle tick when logging a set), verified against the merged release manifest.
+- **Storage & export:** Exercises, sets, weights, and optional body measurements live only in local IndexedDB storage. Manual and automatic local JSON backup to Downloads, safe restore (backs up current data first), and free CSV export (sets and body measurements).
+- **Workout logging:** Daily proposal from routines or learned split (Upper/Lower, Push/Pull/Legs, Full body, or freestyle), 1-tap logging with previous weight and reps pre-filled, unilateral L/R side alternation counted as 1 effective set per pair, timed exercises with built-in start/stop stopwatch, 1-tap check-offs for mobility/care, and 2-tap Quick Log.
+- **Progress & formulas:** Estimated 1RM continuous up to 25 reps (Brzycki 1–10 reps, O'Conner continuation 11–25 reps; excludes warm-ups and care/timed sets), weekly sets per muscle (primary 1, secondary 0.5), exercise suggestions for under-trained muscles, relative strength (× bodyweight), and progress by week, month, quarter, or year plus yearly season summary.
+- **Optional modules (off by default):**
+  - **Body tracking:** body weight with smoothed trend line, optional weight goal with estimated date, waist and waist-to-height ratio, plus chest, arms, forearms, thighs, and calves (L/R).
+  - **Smartwatch reminder:** hold-to-confirm prompt before starting a workout so you remember to start your Garmin, Wear OS, or fitness watch, plus a quiet reminder to stop it when finishing.
+- **Catalogue & themes:** 145 base exercises (gym, home bodyweight, timed holds, rotator cuff/mobility, cardio) plus custom exercises; 3 starter programs; 8 colour themes (2 light, 6 dark); kg or lb; adaptive layout for phones, foldables, and tablets; Android launcher shortcuts for Train and History.
+- **Languages:** 22 app languages (Spanish, English, Portuguese (Brazil), German, French, Italian, Polish, Dutch, Indonesian, Turkish, Swedish, Norwegian Bokmål, Danish, Czech, Romanian, Ukrainian, Vietnamese, Thai, Hindi, Japanese, Korean, Traditional Chinese); 11 languages on this website.
 
-- The APK declares no INTERNET permission; its only system permission is VIBRATE (the tick when logging a set).
-- Exercises, sets, weights and optional body measurements are stored only in local storage.
-- Manual backup file in Downloads, restore from that file, and CSV export (sets and body measurements).
-- Optional Body tracking (off by default): body weight with smoothed trend line, optional weight goal with estimated date, waist (and waist-to-height ratio), chest, arms, forearms, thighs and calves (L/R), plus relative strength (× bodyweight) on exercise charts.
-- 145 base exercises (gym, home bodyweight, timed holds, rotator cuff/mobility and cardio) with muscle and equipment; users can add their own.
-- 8 colour themes, two of them light.
-- Three starter programs (Upper/Lower, Push/Pull/Legs, Full body) with planned sets per exercise.
-- Estimated 1RM (continuous up to 25 reps); weekly strength view and progress by week, month, quarter or year.
-- Adaptive layout for phones, foldables and tablets (side rail and multi-pane views).
-- Suggests exercises by the sets each muscle still needs this week.
-- The app is in 17 languages (Spanish, English, Portuguese (Brazil), German, French, Italian, Polish, Dutch, Indonesian, Turkish, Swedish, Norwegian, Danish, Czech, Japanese, Korean, Traditional Chinese); this website is in 11 languages. Kilos or pounds.
-- Status: available on Google Play: https://play.google.com/store/apps/details?id=com.setrack.app
+## Who it is for / What it is NOT
+
+- **Good fit:** Strength and hypertrophy lifters who want a fast, private, offline gym log with progressive overload tracking (1RM, PRs, weekly sets per muscle) and zero subscription or cloud lock-in.
+- **Not a fit:** Not a personal trainer (does not prescribe weights or check form); no rest countdown alarm, no plate calculator, no exercise videos; does not import CSV from other apps and does not sync with smartwatches or cloud accounts.
 
 ## Contact
 
 - Donations: https://ko-fi.com/iggykimi
 - Issues: https://github.com/iggykimi/setrack-web/issues
-
-

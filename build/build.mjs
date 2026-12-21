@@ -60,12 +60,13 @@ function head({ t, code, path, kind, title, description }) {
     downloadUrl: LINKS.play,
     installUrl: LINKS.play,
     operatingSystem: 'Android',
-    applicationCategory: 'HealthApplication', description, inLanguage: t.htmlLang, isAccessibleForFree: true,
+    applicationCategory: 'HealthApplication', applicationSubCategory: 'Workout Tracker', description, inLanguage: t.htmlLang, isAccessibleForFree: true,
     softwareVersion: VERSION,
     dateModified: UPDATED,
+    permissions: 'android.permission.VIBRATE',
     image: `${SITE}assets/icon.svg`,
     screenshot: `${SITE}assets/img/${code}-sesion.webp`,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
     featureList: t.features.map(([f]) => f),
     author: { '@type': 'Person', name: 'iggykimi', url: 'https://github.com/iggykimi' },
     sameAs: [LINKS.play],
@@ -91,6 +92,7 @@ function head({ t, code, path, kind, title, description }) {
 ${alternates(kind)}
 <link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="${SITE}llms.txt" title="llms.txt">
+<link rel="alternate" type="text/markdown" href="${SITE}pricing.md" title="Pricing">
 <link rel="preload" href="${base}fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/site.css">
 <meta property="og:type" content="website">
@@ -162,6 +164,7 @@ function footer(t, base) {
     <a href="${LINKS.kofi}">Ko-fi</a>
     <a href="${LINKS.issues}">${esc(t.footer.issues)}</a>
     <a href="${base}${t.privacy}">${esc(t.footer.privacy)}</a>
+    <a href="${base}pricing.md">pricing.md</a>
     <a href="${base}llms.txt">llms.txt</a>
   </nav>
 </footer>`
@@ -191,6 +194,7 @@ ${header({ t, code, path: t.path, kind: 'home' })}
       <p class="entrada">${esc(t.lead)}</p>
       <div class="acciones">
         <a class="play" href="${LINKS.play}&amp;hl=${t.htmlLang}&amp;referrer=utm_source%3Dsetrack_web%26utm_medium%3Dlanding%26utm_campaign%3Dhero">${esc(t.play)}</a>
+        <a class="probar" href="${base}demo/">${esc(t.tryDemo)}</a>
         <a class="ver-demo" href="#demo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="currentColor" d="M4 2L16 9 4 16Z"/></svg>${esc(t.watch)} <span>0:22</span></a>
       </div>
       <ul class="confianza">

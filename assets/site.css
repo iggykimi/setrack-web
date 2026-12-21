@@ -188,15 +188,15 @@ body:lang(zh-Hant) .portada h1 { font-size: clamp(36px, 5vw, 68px); }
 .ver-demo:hover { text-decoration: underline; text-underline-offset: 4px; }
 #demo { scroll-margin-top: 5vh; max-height: 82vh; }
 
-.cafe, .play {
+.cafe, .play, .probar {
   display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px;
   border-radius: 999px; font-weight: 700; font-size: 16px; text-align: center;
 }
 /* Play is the primary action throughout. */
-.play, .cafe { text-decoration: none; transition: transform 160ms var(--ease-out); }
+.play, .cafe, .probar { text-decoration: none; transition: transform 160ms var(--ease-out); }
 .play { background: var(--chalk); color: var(--ink); }
-.cafe { border: 1px solid var(--line); color: var(--chalk); }
-.play:active, .cafe:active { transform: scale(0.97); }
+.cafe, .probar { border: 1px solid var(--line); color: var(--chalk); }
+.play:active, .cafe:active, .probar:active { transform: scale(0.97); }
 
 /* The one orchestrated moment: the bar loads like a real one. Each pair of plates arrives fast and
    lands with its weight (a few pixels of bounce back), heaviest first; when the last one is on,
@@ -376,7 +376,7 @@ body:lang(zh-Hant) .apoyo h2 { line-height: 1.12; }
 @media (hover: hover) and (pointer: fine) {
   .idiomas summary:hover, .idiomas .lista a:hover, .pie a:hover, .volver a:hover { color: var(--chalk); }
   .secciones a:hover { color: var(--chalk); background: var(--surface); }
-  .play:hover, .cafe:hover { transform: translateY(-1px); }
+  .play:hover, .cafe:hover, .probar:hover { transform: translateY(-1px); }
   .politica .aparte a:hover { text-decoration: underline; }
 }
 
@@ -406,13 +406,13 @@ body:lang(zh-Hant) .apoyo h2 { line-height: 1.12; }
 @media (max-width: 520px) {
   .cabecera { padding-block: 14px; }
   .portada { padding-top: 18px; gap: 36px; }
-  .portada .acciones { gap: 4px; }
+  .portada .acciones { gap: 10px; }
   .ver-demo { width: 100%; }
   .confianza { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; }
   .secciones { flex-wrap: wrap; }
   .sesion .pantalla { border-radius: 20px; padding-block: 8px; }
   .acciones { width: 100%; }
-  .cafe, .play { flex: 1 1 auto; justify-content: center; }
+  .cafe, .play, .probar { flex: 1 1 auto; justify-content: center; }
   .idiomas summary { min-height: 38px; padding: 0 12px; font-size: 12px; }
   .idiomas .lista { min-width: 232px; }
   .marca { font-size: 19px; }

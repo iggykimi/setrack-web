@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SetRack</title>
+<style>
+body { margin: 0; padding: 32px 24px; background: #000; color: #eceee8; font: 17px/1.5 system-ui, sans-serif; }
+p { max-width: 32em; margin: 0; }
+</style>
+</head>
+<body>
+<!-- Loaded instead of the app when the WebView is older than minWebViewVersion (capacitor.config.ts).
+     Plain ES5 on purpose: it runs exactly where modern syntax does not. One line, in the phone's language. -->
+<p id="msg">Update Android System WebView (or Google Chrome) from Google Play and open SetRack again.</p>
+<script>
+(function () {
+  var t = {
+    es: 'Actualiza Android System WebView (o Google Chrome) desde Google Play y vuelve a abrir SetRack.',
+    en: 'Update Android System WebView (or Google Chrome) from Google Play and open SetRack again.',
+    pt: 'Atualize o Android System WebView (ou o Google Chrome) pela Google Play e abra o SetRack de novo.',
+    de: 'Aktualisiere Android System WebView (oder Google Chrome) über Google Play und öffne SetRack erneut.',
+    fr: 'Mets à jour Android System WebView (ou Google Chrome) depuis Google Play, puis rouvre SetRack.',
+    it: 'Aggiorna Android System WebView (o Google Chrome) da Google Play e riapri SetRack.',
+    pl: 'Zaktualizuj Android System WebView (lub Google Chrome) w Google Play i otwórz SetRack ponownie.',
+    nl: 'Werk Android System WebView (of Google Chrome) bij via Google Play en open SetRack opnieuw.',
+    id: 'Perbarui Android System WebView (atau Google Chrome) dari Google Play, lalu buka SetRack lagi.',
+    tr: "Android System WebView'i (veya Google Chrome'u) Google Play'den güncelle ve SetRack'i yeniden aç.",
+    sv: 'Uppdatera Android System WebView (eller Google Chrome) via Google Play och öppna SetRack igen.',
+    nb: 'Oppdater Android System WebView (eller Google Chrome) fra Google Play og åpne SetRack på nytt.',
+    da: 'Opdater Android System WebView (eller Google Chrome) fra Google Play, og åbn SetRack igen.',
+    cs: 'Aktualizuj Android System WebView (nebo Google Chrome) v Google Play a znovu otevři SetRack.',
+    ja: 'Google Play で Android System WebView（または Google Chrome）を更新してから、SetRack をもう一度開いてください。',
+    ko: 'Google Play에서 Android System WebView(또는 Google Chrome)를 업데이트한 뒤 SetRack을 다시 여세요.',
+    'zh-Hant': '請從 Google Play 更新 Android System WebView（或 Google Chrome），然後重新開啟 SetRack。'
+  };
+  var alias = { 'in': 'id', no: 'nb', nn: 'nb' };
+  var raw = String(navigator.language || 'en').toLowerCase();
+  var code = raw.split('-')[0];
+  var lang = /^zh-(hant|tw|hk|mo)\b/.test(raw) ? 'zh-Hant' : (t[code] ? code : alias[code] || 'en');
+  document.documentElement.lang = lang;
+  document.getElementById('msg').textContent = t[lang];
+})();
+</script>
+</body>
+</html>

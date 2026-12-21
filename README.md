@@ -21,17 +21,17 @@ Your data lives in the phone's local storage. You can save a backup file to Down
 
 It is free. There are no ads, no subscription and no analytics.
 
-It suggests exercises by the sets each muscle still needs this week. A primary muscle counts a full set and a secondary one counts half. Estimated 1RM works continuously up to 25 reps (Brzycki + Epley blend above 10 reps).
+It suggests exercises by the sets each muscle still needs this week. A primary muscle counts a full set and a secondary one counts half. Estimated 1RM works continuously up to 25 reps (Brzycki 1–10 reps, O'Conner continuation 11–25 reps).
 
-It ships with 145 built-in exercises, three starter programs and optional body tracking (smoothed weight trend, waist and measurements), and you can add your own exercises. The app is in 17 languages (the website in 11), in kilos or pounds.
+It ships with 145 built-in exercises, three starter programs, optional body tracking (smoothed weight trend, waist and measurements), and an optional smartwatch start/stop reminder, and you can add your own exercises. The app is in 22 languages (the website in 11), in kilos or pounds. You can also try the full PWA in your browser at `/setrack-web/demo/`.
 
 ## How it is built
 
 The app is an offline-first PWA wrapped as a native Android app with Capacitor 8. It uses React 19, TypeScript, Vite and Dexie on IndexedDB. Its code is in a private repository.
 
-Release 1.0.20 (December 2026) ships with 353 Vitest unit and database tests and 217 Playwright end-to-end tests, covering adaptive layouts for phones, foldables and tablets as well as overflow, clipping, orphan and figure-shift guards. A self-hosted 22-second walkthrough of the live app is embedded on the website (`#como`).
+Release 1.0.26 (December 2026) ships with 421 Vitest unit and database tests and 230+ Playwright end-to-end tests, covering adaptive layouts for phones, foldables and tablets as well as overflow, clipping, orphan and figure-shift guards. A self-hosted 22-second walkthrough of the live app is embedded on the website (`#como`), alongside an interactive browser demo (`/demo/`).
 
-ESLint rejects any `.ts` function with cyclomatic complexity above 6, more than 40 lines or more than 3 parameters (and caps `.tsx` components at 10 and 75). Before every release, a local gate runs `oxlint`, ESLint, the type check, both test suites and an unused-code check (knip). The layout detectors run the app across all 17 languages at 360 and 300 px wide; 300 px stands in for a large system font.
+ESLint rejects any `.ts` function with cyclomatic complexity above 6, more than 40 lines or more than 3 parameters (and caps `.tsx` components at 10 and 75). Before every release, a local gate runs `oxlint`, ESLint, the type check, both test suites and an unused-code check (knip). The layout detectors run the app across all 22 languages at 360 and 300 px wide; 300 px stands in for a large system font.
 
 SetRack is developed with AI coding agents. They work under a written `CLAUDE.md` that I maintain, with the architecture, the formulas, the data schema and the quality rules above.
 

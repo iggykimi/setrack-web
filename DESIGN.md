@@ -19,13 +19,13 @@ mano, no como una plantilla de producto.
 Llano y modesto: describe lo que hace la app como lo contaría quien la hizo para sí y la comparte («Un diario de gimnasio sencillo», «Tus datos se quedan en tu móvil»). Nada de eslóganes imperativos ni tríos «Sin X. Sin Y. Sin Z.»; los hechos de privacidad se dicen con naturalidad. Los textos de las capturas de Play siguen el mismo tono (`docs/play/store/copy.mjs` del repo de la app). Las imágenes OG salen de `docs/play/store/compose.mjs` de ese repo.
 
 ## Composición
-1. **Portada**: titular, entradilla, Google Play, enlace al vídeo (#demo) y cuatro ventajas. La barra va horizontal bajo el titular. La sesión se ve a la derecha en escritorio y debajo en móvil. La marca se lee también en móvil.
+1. **Portada**: titular, entradilla, Google Play, botón secundario a la demo interactiva en navegador (`/demo/`), enlace al vídeo (`#demo`) y cuatro ventajas. La barra va horizontal bajo el titular. La sesión se ve a la derecha en escritorio y debajo en móvil. La marca se lee también en móvil.
 2. **Cómo funciona**: titular + 3 pasos en el orden de una sesión + vídeo demo autoalojado de 22 s (`assets/video/demo-{es,en}.mp4`, WebP `poster`, subtítulos WebVTT, `loading="lazy"` + `preload="none"`, sin peticiones externas).
 3. **La app** (`#app`): titular + lista de 8 funciones con la forma de las filas de la app (número condensado y texto; sin disco de color: los colores de los discos solo marcan datos). El selector de ejercicios acompaña a la lista y se muestra completo.
-4. **Preguntas** (`#preguntas`): titular + 5 respuestas en dos columnas en escritorio.
+4. **Preguntas** (`#preguntas`): titular + 6 respuestas en dos columnas en escritorio (3+3 simétricas).
 5. **Tus datos** (`#privacidad`): titular + entradilla. La política íntegra (`#politica`) va al lado en escritorio y debajo en móvil.
 6. **Apoyo**: «Es gratis.» a la izquierda + texto y Play/Ko-fi a la derecha.
-7. Pie: marca, nota de autoría con fecha de actualización, Ko-fi, incidencias, privacidad y llms.txt.
+7. Pie: marca, nota de autoría con fecha de actualización, Ko-fi, incidencias, privacidad, `pricing.md` y `llms.txt`.
 
 ## Movimiento (2026-10-20)
 Un momento orquestado al cargar y un detalle ligado al scroll. La animación de la barra y el titular de apoyo usan CSS. El vídeo se reproduce silenciado al entrar en pantalla y se pausa al salir mediante `assets/demo.js`. Sin JavaScript se usan los controles nativos. Con
@@ -53,7 +53,7 @@ Un momento orquestado al cargar y un detalle ligado al scroll. La animación de 
 - Capturas: `assets/img/{lang}-sesion.webp` y `{lang}-selector.webp`, recortes de las series `SHOTS=1` de la app (640 px de ancho, webp q82). OG: `assets/og.jpg` (es) y `og-{lang}.jpg`, renderizadas desde la propia portada.
 
 ## Claims (prohibiciones)
-- Solo hechos verificados en el código o en `docs/play/ficha-play.md`: gratis, sin anuncios, sin cuenta, sin permiso de internet (único permiso: vibración), datos en el móvil, copia en Descargas y CSV, 145 ejercicios base + propios, tres programas de inicio con series calculadas, 1RM estimado (hasta 25 reps), 8 temas, 17 idiomas en la app y 11 en la web, kg/lb. La versión que cita el JSON-LD (`softwareVersion`) es la de producción en Play.
+- Solo hechos verificados en el código o en `docs/play/ficha-play.md`: gratis, sin anuncios, sin cuenta, sin permiso de internet (único permiso: vibración), datos en el móvil, copia en Descargas y CSV, 145 ejercicios base + propios, tres programas de inicio con series calculadas, 1RM estimado (hasta 25 reps), recordatorio opcional de reloj deportivo, 8 temas, 22 idiomas en la app y 11 en la web, kg/lb. La versión que cita el JSON-LD (`softwareVersion`) es la de producción en Play.
 - Prohibido: temporizador de descanso, importar CSV y «qué discos cargar» (no hay calculadora de discos). El calentamiento son 3 aproximaciones calculadas sobre la última sesión.
 - Sin enlaces de descarga de APK. Play: `https://play.google.com/store/apps/details?id=com.setrack.app`. Ko-fi: `https://ko-fi.com/iggykimi`.
 - Cero peticiones externas: fuente, iconos e imágenes servidos desde el repo.
