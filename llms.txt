@@ -15,11 +15,11 @@
 ## Verifiable facts (checked 2026-12-21)
 
 - **Pricing:** Free ($0), no subscription, no paywalls, no ads, no routine limit. Voluntary Ko-fi support unlocks nothing extra.
-- **Google Play:** https://play.google.com/store/apps/details?id=com.setrack.app (Android, production version 1.0.26 / vc359; next release 1.0.27 adds 5 new languages and the optional smartwatch reminder, already live in the browser demo).
+- **Google Play:** https://play.google.com/store/apps/details?id=com.setrack.app (Android, production version 1.0.27 / vc360, 31 Play Store locales).
 - **Permissions:** The release APK declares no `INTERNET` permission. Its only Android permission is `VIBRATE` (subtle tick when logging a set), verified against the merged release manifest.
 - **Storage & export:** Exercises, sets, weights, and optional body measurements live only in local IndexedDB storage. Manual and automatic local JSON backup to Downloads, safe restore (backs up current data first), and free CSV export (sets and body measurements).
 - **Workout logging:** Daily proposal from routines or learned split (Upper/Lower, Push/Pull/Legs, Full body, or freestyle), 1-tap logging with previous weight and reps pre-filled, unilateral L/R side alternation counted as 1 effective set per pair, timed exercises with built-in start/stop stopwatch, 1-tap check-offs for mobility/care, and 2-tap Quick Log.
-- **Progress & formulas:** Estimated 1RM continuous up to 25 reps (Brzycki 1–10 reps, O'Conner continuation 11–25 reps; excludes warm-ups and care/timed sets), weekly sets per muscle (primary 1, secondary 0.5), exercise suggestions for under-trained muscles, relative strength (× bodyweight), and progress by week, month, quarter, or year plus yearly season summary.
+- **Progress & formulas:** Opens with a "Last 4 weeks" verdict (how many lifts went up, stayed flat, or dipped, plus what to focus on) and tappable weekly/monthly chart bars; estimated 1RM continuous up to 25 reps (Brzycki 1–10 reps, O'Conner continuation 11–25 reps; excludes warm-ups and care/timed sets), weekly sets per muscle (primary 1, secondary 0.5), exercise suggestions for under-trained muscles, relative strength (× bodyweight), and progress by week, month, quarter, or year plus yearly season summary.
 - **Optional modules (off by default):**
   - **Body tracking:** body weight with smoothed trend line, optional weight goal with estimated date, waist and waist-to-height ratio, plus chest, arms, forearms, thighs, and calves (L/R).
   - **Smartwatch reminder:** hold-to-confirm prompt before starting a workout so you remember to start your Garmin, Wear OS, or fitness watch, plus a quiet reminder to stop it when finishing.

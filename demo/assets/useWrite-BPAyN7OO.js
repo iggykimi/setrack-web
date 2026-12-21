@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CbXtAM7H.js";import{Gr as t,Wr as n,fr as r}from"./useFit-CfKRX7fC.js";var i=e(t(),1);function a(){let{toast:e}=n(),t=r();return(0,i.useCallback)(async n=>{try{return await n(),!0}catch{return e(t.comun.noGuardado),!1}},[e,t])}export{a as t};

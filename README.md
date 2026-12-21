@@ -29,7 +29,7 @@ It ships with 145 built-in exercises, three starter programs, optional body trac
 
 The app is an offline-first PWA wrapped as a native Android app with Capacitor 8. It uses React 19, TypeScript, Vite and Dexie on IndexedDB. Its code is in a private repository.
 
-Release 1.0.26 (December 2026) ships with 421 Vitest unit and database tests and 230+ Playwright end-to-end tests, covering adaptive layouts for phones, foldables and tablets as well as overflow, clipping, orphan and figure-shift guards. A self-hosted 22-second walkthrough of the live app is embedded on the website (`#como`), alongside an interactive browser demo (`/demo/`).
+Release 1.0.27 (December 2026) ships with 452 Vitest unit and database tests and 240+ Playwright end-to-end tests, covering adaptive layouts for phones, foldables and tablets as well as overflow, clipping, accent-clipping, orphan and figure-shift guards. A self-hosted 22-second walkthrough of the live app is embedded on the website (`#como`), alongside an interactive browser demo (`/demo/`).
 
 ESLint rejects any `.ts` function with cyclomatic complexity above 6, more than 40 lines or more than 3 parameters (and caps `.tsx` components at 10 and 75). Before every release, a local gate runs `oxlint`, ESLint, the type check, both test suites and an unused-code check (knip). The layout detectors run the app across all 22 languages at 360 and 300 px wide; 300 px stands in for a large system font.
 
