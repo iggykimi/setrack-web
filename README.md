@@ -15,7 +15,7 @@ This repository contains the public website and privacy policy. Install the Andr
 
 ## What makes it different
 
-The app does not declare the `INTERNET` permission. Its only Android permission is `VIBRATE`, for the tick when you log a set. A script in the app repo checks this against the merged release manifest.
+The app does not declare the `INTERNET` permission. Its Android permissions are `VIBRATE`, for the tick when you log a set, and `POST_NOTIFICATIONS`, requested only if you turn on the session in the notification. A script in the app repo checks this against the merged release manifest.
 
 Your data lives in the phone's local storage. You can save a backup file to Downloads, restore it from there, and export everything to CSV. The backup is a documented JSON file, so another tool can read it; the app does not import CSV from other apps.
 

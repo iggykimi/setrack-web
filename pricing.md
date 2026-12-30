@@ -27,7 +27,7 @@ Last verified: 2026-12-21.
 
 ## Privacy & permissions
 
-- **Android permissions declared:** `VIBRATE` only (subtle haptic tick when logging a set).
+- **Android permissions declared:** `VIBRATE` (subtle haptic tick when logging a set) and `POST_NOTIFICATIONS`, requested only if you turn on the session in the notification.
 - **No `INTERNET` permission:** SetRack cannot send data to a server, run analytics, or show ads.
 
 ## Links

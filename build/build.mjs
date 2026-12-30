@@ -63,7 +63,7 @@ function head({ t, code, path, kind, title, description }) {
     applicationCategory: 'HealthApplication', applicationSubCategory: 'Workout Tracker', description, inLanguage: t.htmlLang, isAccessibleForFree: true,
     softwareVersion: VERSION,
     dateModified: UPDATED,
-    permissions: 'android.permission.VIBRATE',
+    permissions: 'android.permission.VIBRATE, android.permission.POST_NOTIFICATIONS',
     image: `${SITE}assets/icon.svg`,
     screenshot: `${SITE}assets/img/${code}-sesion.webp`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
